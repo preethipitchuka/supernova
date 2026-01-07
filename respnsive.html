@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box{
+            display:flex;
+            gap:10px;
+            
+        }
+        .box{
+            height:100px;
+            width:100px;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(170, 113, 181);
+            border:2px solid rgb(54, 50, 50);
+        }
+        @media(max-width:768px){
+            #box{
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+        <div class="box">boxes</div>
+        <div class="box">boxes</div>
+        <div class="box">boxes</div>
+        <div class="box">boxes</div>
+    </div>
+</body>
+</html>

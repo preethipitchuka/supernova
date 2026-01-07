@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation form</title>
+</head>
+
+<body>
+    <form id="joinform">
+        <label>Name (must fill!):</label>
+        <input type="text" id="nameInput" requiredminlength="3" required><br><br>
+        <label>Email(must look like mail!):</label>
+        <input type="email" id="emailInput" required><br><br>
+         <label>Password:</label>
+         <input type="password" id="userpassword" required>
+         <br><br>
+        <label>Age(must be a number):</label>
+        <input type="number" id="ageInput" min="13" max="120" required><br><br>
+        <button type="submit">Join!</button>
+        <p id="hint"></p>  
+    </form>
+    <div id="output"></div>
+    <script>
+        const passwordInput = document.getElementById("userpassword");
+        const hint = document.getElementById("hint");
+
+        passwordInput.addEventListener('input', () => {
+            const pass = passwordInput.value;
+
+            if (pass.length < 8) {
+                hint.textContent = "Too short! Password must be at least 8 characters";
+                hint.style.color = "red";
+            } 
+            else if (!/[A-Z]/.test(pass)) {
+                hint.textContent = "At least one uppercase letter is required";
+                hint.style.color = "orange";
+            } 
+            else {
+                hint.textContent = "Perfect ✔";
+                hint.style.color = "green";
+            }
+        });
+
+      
+        document.getElementById("joinform").addEventListener("submit",function(e){
+            e.preventDefault();//to prevent from the page reloading.(prevent data)
+
+            const name=document.getElementById("nameInput").value;//.value->it is used to get the value(not element)
+            const email=document.getElementById("emailInput").value;
+            const age=document.getElementById("ageInput").value;
+            document.getElementById("output").innerHTML=`
+            <p><strong>Name:</strong> ${name}</p>
+              <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Age:</strong> ${age}</p>
+            `
+        })
+    </script>
+
+
+</body>
+
+</html>
